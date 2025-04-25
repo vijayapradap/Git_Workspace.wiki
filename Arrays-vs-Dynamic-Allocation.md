@@ -1,4 +1,4 @@
-Differences between arrays and dynamically allocated memory in C.
+### Differences between arrays and dynamically allocated memory in C.
 
 1. **`char arr[10]` vs. `char *arr = malloc(10);`**
 
