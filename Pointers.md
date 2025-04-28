@@ -130,11 +130,11 @@ int main() {
     return 0;
 }
 ```
+## Step by Step explanation 
+---
 
-## Step-by-Step Execution of the C Program
+Program Analysis (Markdown Format)
 
-### Program:
-```c
 #include <string.h>
 #include <stdio.h>
 
@@ -153,82 +153,73 @@ int main() {
 
     return 0;
 }
-```
 
-### Step-by-Step Execution:
 
-1. **Initialization:**
-   ```c
-   char a[] = "abcdef";
-   char *ptr1 = a;
-   ```
-   - `a` is an array of characters initialized to `"abcdef"`.
-   - `ptr1` is a pointer pointing to the first element of `a`, i.e., `ptr1 = &a[0]`.
+---
 
-2. **Move `ptr1` to the last character:**
-   ```c
-   ptr1 = ptr1 + (strlen(ptr1) - 1);
-   ```
-   - `strlen(ptr1)` returns the length of the string `"abcdef"`, which is 6.
-   - `ptr1 = ptr1 + (6 - 1)` moves `ptr1` to point to the last character `'f'`.
+Step-by-Step Execution:
 
-### Printf Statements:
+Initialization:
 
-1. **First `printf` statement:**
-   ```c
-   printf("%c\n", --*ptr1--);
-   ```
-   - `*ptr1` → `'f'`
-   - `--*ptr1` → `'e'` (decrement)
-   - `ptr1--` → move pointer to `'e'` (previous character)
-   - Output: `'e'`
+a = "abcdef"
 
-2. **Second `printf` statement:**
-   ```c
-   printf("%c\n", --*--ptr1);
-   ```
-   - `--ptr1` → move back from `'e'` to `'d'`
-   - `*ptr1` → `'d'`
-   - `--*ptr1` → decrement `'d'` to `'c'`
-   - Output: `'c'`
+ptr1 = a
 
-3. **Third `printf` statement:**
-   ```c
-   printf("%c\n", --*(ptr1--));
-   ```
-   - `*ptr1` → `'c'`
-   - `--*ptr1` → decrement `'c'` to `'b'`
-   - `ptr1--` → move back to `'b'`
-   - Output: `'b'`
 
-4. **Fourth `printf` statement:**
-   ```c
-   printf("%c\n", --*(ptr1));
-   ```
-   - `*ptr1` → `'b'`
-   - `--*ptr1` → decrement `'b'` to `'a'`
-   - Output: `'b'`
+Move ptr1 to last character:
 
-5. **Fifth `printf` statement:**
-   ```c
-   printf("%c\n", *ptr1);
-   ```
-   - `*ptr1` → `'a'`
-   - Output: `'b'`
+strlen(ptr1) = 6
 
-6. **Sixth `printf` statement:**
-   ```c
-   printf("%s\n", a);
-   ```
-   - `a` is `"abbbee"`
-   - Output: `"abbbee"`
+ptr1 = ptr1 + (6 - 1) = ptr1 + 5
 
-### Final Output:
-```
+Now, ptr1 points to 'f'.
+
+
+
+---
+
+Printf operations:
+
+
+---
+
+Final Output:
+
 e
 c
 b
 b
 b
 abbbee
-```
+
+
+---
+
+Memory Table (Before and After):
+
+
+---
+
+Important Observations:
+
+Decrement happens both to content (*ptr1) and pointer (ptr1).
+
+Final string changes to "abbbee" after all pointer operations.
+
+Outputs are correctly matched with your given image and result.
+
+
+
+---
+
+Final Output Summary:
+
+e
+c
+b
+b
+b
+abbbee
+
+
+---
