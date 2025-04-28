@@ -1,0 +1,132 @@
+
+### Example 1: `*++ptr`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // *++ptr: Increment the pointer, then dereference it
+    printf("*++ptr: %d\n", *++ptr); // Points to arr[1], prints 20
+
+    return 0;
+}
+```
+
+### Example 2: `++*ptr`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // ++*ptr: Dereference the pointer, then increment the value
+    printf("++*ptr: %d\n", ++*ptr); // Increments arr[0] to 11, prints 11
+
+    return 0;
+}
+```
+
+### Example 3: `++*ptr++`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // ++*ptr++: Dereference the pointer, increment the value, then increment the pointer
+    printf("++*ptr++: %d\n", ++*ptr++); // Increments arr[0] to 11, prints 11, then moves to arr[1]
+
+    // Print the updated array
+    for (int i = 0; i < 5; i++) {
+        printf("arr[%d]: %d\n", i, arr[i]);
+    }
+
+    return 0;
+}
+```
+
+### Example 4: `*ptr++`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // *ptr++: Dereference the pointer, then increment the pointer
+    printf("*ptr++: %d\n", *ptr++); // Prints arr[0] (10), then moves to arr[1]
+
+    // Print the next element
+    printf("Next element: %d\n", *ptr); // Prints arr[1] (20)
+
+    return 0;
+}
+```
+
+### Example 5: `*ptr--`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr + 4; // Point to the last element
+
+    // *ptr--: Dereference the pointer, then decrement the pointer
+    printf("*ptr--: %d\n", *ptr--); // Prints arr[4] (50), then moves to arr[3]
+
+    // Print the previous element
+    printf("Previous element: %d\n", *ptr); // Prints arr[3] (40)
+
+    return 0;
+}
+```
+
+### Example 6: `*--ptr`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr + 4; // Point to the last element
+
+    // *--ptr: Decrement the pointer, then dereference it
+    printf("*--ptr: %d\n", *--ptr); // Moves to arr[3], prints 40
+
+    return 0;
+}
+```
+
+### Example 7: `*ptr += 2`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // *ptr += 2: Dereference the pointer, then add 2 to the value
+    *ptr += 2;
+    printf("*ptr += 2: %d\n", *ptr); // Prints arr[0] (12)
+
+    return 0;
+}
+```
+
+### Example 8: `*(ptr + 2)`
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+
+    // *(ptr + 2): Access the third element using pointer arithmetic
+    printf("*(ptr + 2): %d\n", *(ptr + 2)); // Prints arr[2] (30)
+
+    return 0;
+}
+```
