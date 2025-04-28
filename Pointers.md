@@ -130,3 +130,103 @@ int main() {
     return 0;
 }
 ```
+### Code Explanation
+
+```c
+#include <string.h>
+int main() {
+    char a[] = "abcdef";
+    char *ptr1 = a;
+    ptr1 = ptr1 + (strlen(ptr1) - 1);
+    printf("%c\n", --*ptr1--);
+    printf("%c\n", --*--ptr1);
+    printf("%c\n", --*(ptr1--));
+    printf("%c\n", --*(ptr1));
+    printf("%c\n", *ptr1);
+    printf("%s\n", a);
+}
+```
+
+### Step-by-Step Execution
+
+1. **Initialization:**
+   ```c
+   char a[] = "abcdef";
+   char *ptr1 = a;
+   ```
+   - `a` is an array of characters initialized to `"abcdef"`.
+   - `ptr1` is a pointer pointing to the first element of `a`, i.e., `ptr1 = &a[0]`.
+
+2. **Move `ptr1` to the last character:**
+   ```c
+   ptr1 = ptr1 + (strlen(ptr1) - 1);
+   ```
+   - `strlen(ptr1)` returns the length of the string `"abcdef"`, which is 6.
+   - `ptr1 = ptr1 + (6 - 1)` moves `ptr1` to point to the last character `'f'`.
+
+3. **First `printf` statement:**
+   ```c
+   printf("%c\n", --*ptr1--);
+   ```
+   - `--*ptr1--`:
+     - `*ptr1` is `'f'`.
+     - `--*ptr1` decrements `'f'` to `'e'`.
+     - `ptr1--` moves `ptr1` to point to the previous character `'e'`.
+   - Output: `'e'`.
+
+4. **Second `printf` statement:**
+   ```c
+   printf("%c\n", --*--ptr1);
+   ```
+   - `--*--ptr1`:
+     - `--ptr1` moves `ptr1` to point to `'d'`.
+     - `*ptr1` is `'d'`.
+     - `--*ptr1` decrements `'d'` to `'c'`.
+   - Output: `'c'`.
+
+5. **Third `printf` statement:**
+   ```c
+   printf("%c\n", --*(ptr1--));
+   ```
+   - `--*(ptr1--)`:
+     - `*ptr1` is `'c'`.
+     - `--*ptr1` decrements `'c'` to `'b'`.
+     - `ptr1--` moves `ptr1` to point to the previous character `'b'`.
+   - Output: `'b'`.
+
+6. **Fourth `printf` statement:**
+   ```c
+   printf("%c\n", --*(ptr1));
+   ```
+   - `--*(ptr1)`:
+     - `*ptr1` is `'b'`.
+     - `--*ptr1` decrements `'b'` to `'a'`.
+   - Output: `'a'`.
+
+7. **Fifth `printf` statement:**
+   ```c
+   printf("%c\n", *ptr1);
+   ```
+   - `*ptr1`:
+     - `ptr1` is pointing to `'a'`.
+   - Output: `'a'`.
+
+8. **Sixth `printf` statement:**
+   ```c
+   printf("%s\n", a);
+   ```
+   - `a` is `"abcdea"`.
+   - Output: `"abcdea"`.
+
+### Final Output
+
+```
+e
+c
+b
+a
+a
+abcdea
+```
+
+The pointer `ptr1` moves backward through the string, and each `printf` statement prints the decremented character. The final string `a` is modified to `"abcdea"` due to the decrements.
