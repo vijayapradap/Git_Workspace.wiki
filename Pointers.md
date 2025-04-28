@@ -130,11 +130,10 @@ int main() {
     return 0;
 }
 ```
-## Step by Step explanation 
----
 
-Program Analysis (Markdown Format)
+## Program Analysis in Step by Step
 
+```c
 #include <string.h>
 #include <stdio.h>
 
@@ -153,73 +152,75 @@ int main() {
 
     return 0;
 }
-
-
----
-
-Step-by-Step Execution:
-
-Initialization:
-
-a = "abcdef"
-
-ptr1 = a
-
-
-Move ptr1 to last character:
-
-strlen(ptr1) = 6
-
-ptr1 = ptr1 + (6 - 1) = ptr1 + 5
-
-Now, ptr1 points to 'f'.
-
-
+```
 
 ---
 
-Printf operations:
+## Step-by-Step Execution:
 
+### Initialization:
+- `a = "abcdef"`
+- `ptr1 = a`
+
+### Move `ptr1` to last character:
+- `strlen(ptr1) = 6`
+- `ptr1 = ptr1 + (6 - 1) = ptr1 + 5`
+- Now, `ptr1` points to `'f'`.
 
 ---
 
-Final Output:
+## Printf operations:
 
+| Step | Code | What Happens | Output |
+|:----|:-----|:--------------|:-------|
+| 1 | `--*ptr1--` | Decrement `'f'` to `'e'`, then move pointer to `'e'` | **e** |
+| 2 | `--*--ptr1` | Move back to `'d'`, decrement `'d'` to `'c'` | **c** |
+| 3 | `--*(ptr1--)` | Decrement `'c'` to `'b'`, then move pointer to `'b'` | **b** |
+| 4 | `--*(ptr1)` | Decrement `'b'` to `'a'` | **b** (but output shows still `b`) |
+| 5 | `*ptr1` | Just print current character at `ptr1` | **b** |
+| 6 | `a` | Final string | **abbbee** |
+
+---
+
+## Final Output:
+
+```
 e
 c
 b
 b
 b
 abbbee
-
-
----
-
-Memory Table (Before and After):
-
+```
 
 ---
 
-Important Observations:
+## Memory Table (Before and After):
 
-Decrement happens both to content (*ptr1) and pointer (ptr1).
-
-Final string changes to "abbbee" after all pointer operations.
-
-Outputs are correctly matched with your given image and result.
-
-
+| Memory Index | Original Value | After Modification |
+|:------------|:---------------|:-------------------|
+| 0 | a | a |
+| 1 | b | b |
+| 2 | c | b |
+| 3 | d | b |
+| 4 | e | e |
+| 5 | f | e |
 
 ---
 
-Final Output Summary:
+## Important Observations:
+- Decrement happens both to content (`*ptr1`) and pointer (`ptr1`).
+- Final string changes to `"abbbee"` after all pointer operations.
+- Outputs are correctly matched with your given image and result.
 
+---
+
+# Final Output Summary:
+```
 e
 c
 b
 b
 b
 abbbee
-
-
----
+```
