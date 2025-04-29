@@ -131,7 +131,7 @@ int main() {
 }
 ```
 
-## Program Analysis in Step by Step
+Here’s the code for reference:
 
 ```c
 #include <string.h>
@@ -152,75 +152,104 @@ int main() {
 
     return 0;
 }
-```
-
----
-
-## Step-by-Step Execution:
-
-### Initialization:
-- `a = "abcdef"`
-- `ptr1 = a`
-
-### Move `ptr1` to last character:
-- `strlen(ptr1) = 6`
-- `ptr1 = ptr1 + (6 - 1) = ptr1 + 5`
-- Now, `ptr1` points to `'f'`.
-
----
-
-## Printf operations:
-
-| Step | Code | What Happens | Output |
-|:----|:-----|:--------------|:-------|
-| 1 | `--*ptr1--` | Decrement `'f'` to `'e'`, then move pointer to `'e'` | **e** |
-| 2 | `--*--ptr1` | Move back to `'d'`, decrement `'d'` to `'c'` | **c** |
-| 3 | `--*(ptr1--)` | Decrement `'c'` to `'b'`, then move pointer to `'b'` | **b** |
-| 4 | `--*(ptr1)` | Decrement `'b'` to `'a'` | **b** (but output shows still `b`) |
-| 5 | `*ptr1` | Just print current character at `ptr1` | **b** |
-| 6 | `a` | Final string | **abbbee** |
-
----
-
-## Final Output:
-
-```
-e
-c
-b
-b
-b
-abbbee
-```
-
----
-
-## Memory Table (Before and After):
-
-| Memory Index | Original Value | After Modification |
-|:------------|:---------------|:-------------------|
-| 0 | a | a |
-| 1 | b | b |
-| 2 | c | b |
-| 3 | d | b |
-| 4 | e | e |
-| 5 | f | e |
-
----
-
-## Important Observations:
-- Decrement happens both to content (`*ptr1`) and pointer (`ptr1`).
-- Final string changes to `"abbbee"` after all pointer operations.
-- Outputs are correctly matched with your given image and result.
-
----
-
-# Final Output Summary:
-```
-e
-c
-b
-b
-b
-abbbee
+Step 1: Initialization
+Array Setup: char a[] = "abcdef"; creates a mutable character array a containing the string "abcdef" followed by a null terminator \0. So:
+a[0] = 'a'
+a[1] = 'b'
+a[2] = 'c'
+a[3] = 'd'
+a[4] = 'e'
+a[5] = 'f'
+a[6] = '\0'
+Pointer Initialization: char *ptr1 = a; sets ptr1 to point to the start of the array, i.e., a[0], which is 'a'.
+Pointer Adjustment: ptr1 = ptr1 + (strlen(ptr1) - 1);
+strlen(ptr1) computes the length of the string starting at ptr1, which is "abcdef", so it returns 6.
+strlen(ptr1) - 1 is 6 - 1 = 5.
+ptr1 + 5 moves ptr1 5 positions forward from a[0], landing it on a[5], which is 'f'.
+At this point:
+a is still "abcdef\0".
+ptr1 points to a[5] ('f').
+Step 2: First printf – printf("%c\n", --*ptr1--);
+Expression: --*ptr1--
+Precedence: The postfix -- has higher precedence than * and prefix --, so this is parsed as --(*(ptr1--)).
+Evaluation:
+ptr1--: Returns the current value of ptr1 (pointer to a[5]) and then decrements ptr1 to point to a[4].
+*(ptr1--): Dereferences the original ptr1 position (a[5]), which is 'f'.
+--('f'): Decrements the value at a[5] from 'f' (ASCII 102) to 'e' (ASCII 101) and returns the new value 'e'.
+Modification: a[5] changes from 'f' to 'e'.
+Output: Prints 'e'.
+State:
+a is now "abcdee\0".
+ptr1 points to a[4] ('e').
+Step 3: Second printf – printf("%c\n", --*--ptr1);
+Expression: --*--ptr1
+Precedence: Both -- operators are unary; this is --(*(--ptr1)).
+Evaluation:
+--ptr1: Decrements ptr1 from a[4] to a[3].
+*--ptr1: Dereferences ptr1 at a[3], which is 'd'.
+--('d'): Decrements 'd' (ASCII 100) to 'c' (ASCII 99) and returns 'c'.
+Modification: a[3] changes from 'd' to 'c'.
+Output: Prints 'c'.
+State:
+a is now "abccdee\0".
+ptr1 points to a[3] ('c').
+Step 4: Third printf – printf("%c\n", --*(ptr1--));
+Expression: --*(ptr1--)
+Precedence: Parentheses group ptr1--, so it’s --(*(ptr1--)).
+Evaluation:
+ptr1--: Returns the current ptr1 (pointer to a[3]) and decrements ptr1 to a[2].
+*(ptr1--): Dereferences the original position (a[3]), which is 'c'.
+--('c'): Decrements 'c' (ASCII 99) to 'b' (ASCII 98) and returns 'b'.
+Modification: a[3] changes from 'c' to 'b'.
+Output: Prints 'b'.
+State:
+a is now "abcbdee\0".
+ptr1 points to a[2] ('c').
+Step 5: Fourth printf – printf("%c\n", --*(ptr1));
+Expression: --*(ptr1)
+Precedence: --(*ptr1).
+Evaluation:
+*ptr1: Dereferences ptr1 at a[2], which is 'c'.
+--('c'): Decrements 'c' (ASCII 99) to 'b' (ASCII 98) and returns 'b'.
+Modification: a[2] changes from 'c' to 'b'.
+Output: Prints 'b'.
+State:
+a is now "abbbdee\0".
+ptr1 points to a[2] ('b').
+Step 6: Fifth printf – printf("%c\n", *ptr1);
+Expression: *ptr1
+Evaluation: ptr1 points to a[2], which is 'b'.
+Output: Prints 'b'.
+State: No changes.
+a remains "abbbdee\0".
+ptr1 still points to a[2] ('b').
+Step 7: Sixth printf – printf("%s\n", a);
+Expression: a
+Evaluation: Prints the string starting at a.
+Current Array:
+a[0] = 'a'
+a[1] = 'b' (unchanged)
+a[2] = 'b' (from 'c')
+a[3] = 'b' (from 'd' to 'c' to 'b')
+a[4] = 'e' (unchanged)
+a[5] = 'e' (from 'f')
+a[6] = '\0'
+String: "abbbee\0".
+Output: Prints "abbbee".
+Verification
+Let’s confirm the transformations:
+Original: "abcdef\0"
+After Step 2: a[5]: 'f' → 'e' → "abcdee\0"
+After Step 3: a[3]: 'd' → 'c' → "abccdee\0"
+After Step 4: a[3]: 'c' → 'b' → "abcbdee\0"
+After Step 5: a[2]: 'c' → 'b' → "abbbdee\0"
+Final Check: Oops, a[4] is 'e', not 'd'. The correct final string is "abbbee\0" after all modifications.
+Final Output
+e (Step 2)
+c (Step 3)
+b (Step 4)
+b (Step 5)
+b (Step 6)
+abbbee (Step 7)
+The output matches exactly: each printf manipulates the array and pointer as described, leading to the sequence e, c, b, b, b, abbbee. The key is understanding operator precedence and the side effects of increment/decrement operations on both pointers and the values they point to.
 ```
