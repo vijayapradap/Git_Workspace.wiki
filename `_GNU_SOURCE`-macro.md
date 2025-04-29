@@ -1,3 +1,5 @@
+## The GNU-specific extension ( `_GNU_SOURCE` )
+
 The `_GNU_SOURCE` macro enables various GNU-specific extensions in the C standard library. When you define `_GNU_SOURCE`, you gain access to several additional functions and features that are not part of the standard C or POSIX libraries. Here are some notable functions and features enabled by `_GNU_SOURCE`:
 
 ### String Functions
