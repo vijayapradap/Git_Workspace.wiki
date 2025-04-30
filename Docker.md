@@ -1,7 +1,7 @@
-### What is Docker?
+## What is Docker?
 Docker is an open-source platform that enables developers to automate the deployment, scaling, and management of applications using containerization. Containers are lightweight, portable, and self-sufficient units that include everything needed to run a piece of software, such as the code, runtime, libraries, and system tools.
 
-### Key Usages of Docker
+## Key Usages of Docker
 1. **Simplified Application Deployment**: Docker allows you to package applications and their dependencies into containers, ensuring consistent environments across development, testing, and production.
 
 2. **Isolation and Security**: Containers run in isolated environments, which enhances security by preventing applications from interfering with each other.
@@ -17,7 +17,7 @@ Docker is an open-source platform that enables developers to automate the deploy
 ### Example Use Case
 Imagine you have a web application that needs to run on different environments (development, testing, production). With Docker, you can create a container image of your application that includes all necessary dependencies. This image can then be deployed consistently across all environments, ensuring that the application behaves the same way everywhere.
 
-### Here are some essential Docker commands along with their usages and examples:
+## Here are some essential Docker commands along with their usages and examples:
 
 ### 1. **docker run**
 **Usage:** Run a container from an image.
