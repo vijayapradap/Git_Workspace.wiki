@@ -17,7 +17,7 @@ Docker is an open-source platform that enables developers to automate the deploy
 ### Example Use Case
 Imagine you have a web application that needs to run on different environments (development, testing, production). With Docker, you can create a container image of your application that includes all necessary dependencies. This image can then be deployed consistently across all environments, ensuring that the application behaves the same way everywhere.
 
-## Here are some essential Docker commands along with their usages and examples:
+### Here are some essential Docker commands along with their usages and examples:
 
 ### 1. **docker run**
 **Usage:** Run a container from an image.
