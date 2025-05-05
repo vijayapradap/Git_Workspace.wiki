@@ -232,3 +232,223 @@ int main() {
     return 0;
 }
 ```
+
+### Binary Semaphore
+A binary semaphore is a semaphore that can only take two values: 0 and 1. It is used to manage access to a single resource. Here’s how it works:
+
+- **Initialization**: A binary semaphore is initialized to 1, indicating that the resource is available.
+- **Wait (P operation)**: When a thread wants to use the resource, it performs a `sem_wait` operation. If the semaphore value is 1, it decrements to 0, and the thread proceeds. If the semaphore is 0, the thread blocks until the semaphore becomes 1.
+- **Signal (V operation)**: When the thread finishes using the resource, it performs a `sem_post` operation, incrementing the semaphore value back to 1, signaling that the resource is available.
+
+### Counting Semaphore
+A counting semaphore can take any non-negative integer value and is used to manage access to a pool of resources. Here’s how it works:
+
+- **Initialization**: A counting semaphore is initialized to the number of available resources.
+- **Wait (P operation)**: When a thread wants to use a resource, it performs a `sem_wait` operation. If the semaphore value is greater than 0, it decrements the value and the thread proceeds. If the semaphore is 0, the thread blocks until the value becomes greater than 0.
+- **Signal (V operation)**: When the thread finishes using a resource, it performs a `sem_post` operation, incrementing the semaphore value, signaling that a resource has been released.
+
+
+### Key Differences
+- **Binary Semaphore**: Only two states (0 and 1), used for single resource access.
+- **Counting Semaphore**: Multiple states (0 to N), used for managing multiple resources.
+
+### POSIX Semaphore Functions
+- **`sem_init`**: Initializes an unnamed semaphore.
+- **`sem_wait`**: Decrements (locks) the semaphore.
+- **`sem_post`**: Increments (unlocks) the semaphore.
+- **`sem_destroy`**: Destroys an unnamed semaphore.
+
+### Binary Semaphore Example
+
+This example demonstrates how to use a binary semaphore to synchronize access to a shared resource between two threads.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <unistd.h>
+
+sem_t binary_sem;
+
+void* thread_function(void* arg) {
+    sem_wait(&binary_sem); // Wait (P operation)
+    printf("Thread %ld: Entering critical section\n", (long)arg);
+    sleep(1); // Simulate work
+    printf("Thread %ld: Leaving critical section\n", (long)arg);
+    sem_post(&binary_sem); // Signal (V operation)
+    return NULL;
+}
+
+int main() {
+    pthread_t thread1, thread2;
+
+    sem_init(&binary_sem, 0, 1); // Initialize to 1
+
+    pthread_create(&thread1, NULL, thread_function, (void*)1);
+    pthread_create(&thread2, NULL, thread_function, (void*)2);
+
+    pthread_join(thread1, NULL);
+    pthread_join(thread2, NULL);
+
+    sem_destroy(&binary_sem); // Destroy semaphore
+
+    return 0;
+}
+```
+
+### Counting Semaphore Example
+
+This example demonstrates how to use a counting semaphore to manage access to a pool of resources between multiple threads.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <unistd.h>
+
+#define NUM_RESOURCES 3
+
+sem_t counting_sem;
+
+void* thread_function(void* arg) {
+    sem_wait(&counting_sem); // Wait (P operation)
+    printf("Thread %ld: Acquired a resource\n", (long)arg);
+    sleep(1); // Simulate work
+    printf("Thread %ld: Released a resource\n", (long)arg);
+    sem_post(&counting_sem); // Signal (V operation)
+    return NULL;
+}
+
+int main() {
+    pthread_t threads[5];
+
+    sem_init(&counting_sem, 0, NUM_RESOURCES); // Initialize to the number of resources
+
+    for (long i = 0; i < 5; i++) {
+        pthread_create(&threads[i], NULL, thread_function, (void*)i);
+    }
+
+    for (int i = 0; i < 5; i++) {
+        pthread_join(threads[i], NULL);
+    }
+
+    sem_destroy(&counting_sem); // Destroy semaphore
+
+    return 0;
+}
+```
+
+### Explanation
+
+#### Binary Semaphore Example
+- **Initialization**: `sem_init(&binary_sem, 0, 1);` initializes the binary semaphore to 1.
+- **Thread Function**: Each thread waits for the semaphore (`sem_wait`), enters the critical section, simulates work, and then signals the semaphore (`sem_post`).
+- **Main Function**: Creates two threads that use the binary semaphore to synchronize access to the critical section.
+
+#### Counting Semaphore Example
+- **Initialization**: `sem_init(&counting_sem, 0, NUM_RESOURCES);` initializes the counting semaphore to the number of resources.
+- **Thread Function**: Each thread waits for the semaphore (`sem_wait`), acquires a resource, simulates work, and then signals the semaphore (`sem_post`).
+- **Main Function**: Creates five threads that use the counting semaphore to manage access to the pool of resources.
+
+### Major Differences Between Binary Semaphore and Mutex
+
+#### **Binary Semaphore**
+- **Purpose**: Used for signaling between threads. It can be used to manage access to a single resource or synchronize tasks.
+- **Ownership**: Does not have ownership. Any thread can signal (release) the semaphore.
+- **Usage**: Suitable for signaling events or managing access to resources where ownership is not required.
+
+#### **Mutex (Mutual Exclusion)**
+- **Purpose**: Used for mutual exclusion, ensuring that only one thread accesses a critical section at a time.
+- **Ownership**: Has ownership. Only the thread that locked the mutex can unlock it.
+- **Usage**: Suitable for protecting critical sections where ownership and exclusive access are required.
+
+### Example Code
+
+#### Binary Semaphore Example
+This example demonstrates how a binary semaphore can be used to signal between threads.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <unistd.h>
+
+sem_t binary_sem;
+
+void* thread_function(void* arg) {
+    sem_wait(&binary_sem); // Wait (P operation)
+    printf("Thread %ld: Entering critical section\n", (long)arg);
+    sleep(1); // Simulate work
+    printf("Thread %ld: Leaving critical section\n", (long)arg);
+    sem_post(&binary_sem); // Signal (V operation)
+    return NULL;
+}
+
+int main() {
+    pthread_t thread1, thread2;
+
+    sem_init(&binary_sem, 0, 1); // Initialize to 1
+
+    pthread_create(&thread1, NULL, thread_function, (void*)1);
+    pthread_create(&thread2, NULL, thread_function, (void*)2);
+
+    pthread_join(thread1, NULL);
+    pthread_join(thread2, NULL);
+
+    sem_destroy(&binary_sem); // Destroy semaphore
+
+    return 0;
+}
+```
+
+#### Mutex Example
+This example demonstrates how a mutex can be used to protect a critical section.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <unistd.h>
+
+pthread_mutex_t mutex;
+
+void* thread_function(void* arg) {
+    pthread_mutex_lock(&mutex); // Lock the mutex
+    printf("Thread %ld: Entering critical section\n", (long)arg);
+    sleep(1); // Simulate work
+    printf("Thread %ld: Leaving critical section\n", (long)arg);
+    pthread_mutex_unlock(&mutex); // Unlock the mutex
+    return NULL;
+}
+
+int main() {
+    pthread_t thread1, thread2;
+
+    pthread_mutex_init(&mutex, NULL); // Initialize the mutex
+
+    pthread_create(&thread1, NULL, thread_function, (void*)1);
+    pthread_create(&thread2, NULL, thread_function, (void*)2);
+
+    pthread_join(thread1, NULL);
+    pthread_join(thread2, NULL);
+
+    pthread_mutex_destroy(&mutex); // Destroy the mutex
+
+    return 0;
+}
+```
+
+### Explanation
+
+#### Binary Semaphore Example
+- **Initialization**: `sem_init(&binary_sem, 0, 1);` initializes the binary semaphore to 1.
+- **Thread Function**: Each thread waits for the semaphore (`sem_wait`), enters the critical section, simulates work, and then signals the semaphore (`sem_post`).
+- **Main Function**: Creates two threads that use the binary semaphore to synchronize access to the critical section.
+
+#### Mutex Example
+- **Initialization**: `pthread_mutex_init(&mutex, NULL);` initializes the mutex.
+- **Thread Function**: Each thread locks the mutex (`pthread_mutex_lock`), enters the critical section, simulates work, and then unlocks the mutex (`pthread_mutex_unlock`).
+- **Main Function**: Creates two threads that use the mutex to protect the critical section.
+
+### Key Differences Highlighted
+- **Ownership**: Mutex has ownership, meaning only the thread that locks it can unlock it. Binary semaphore does not have ownership; any thread can signal it.
+- **Purpose**: Mutex is used for mutual exclusion to protect critical sections. Binary semaphore is used for signaling and managing access to resources.
