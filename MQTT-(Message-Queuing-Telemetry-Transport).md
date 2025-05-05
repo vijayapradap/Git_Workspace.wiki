@@ -179,3 +179,92 @@ This example demonstrates a basic MQTT client that connects to a broker, publish
       ```
       When you publish the message, you should see "Hello World!" appear in the terminal where you are running the `mosquitto_sub` command.
 
+### Key `MQTTClient` Function Calls
+
+1. **`MQTTClient_create`**
+   ```c
+   MQTTClient_create(&client, ADDRESS, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+   ```
+   - **Purpose**: Initializes the MQTT client.
+   - **Parameters**:
+     - `&client`: Pointer to the client object.
+     - `ADDRESS`: Broker address.
+     - `CLIENTID`: Unique client identifier.
+     - `MQTTCLIENT_PERSISTENCE_NONE`: No persistence.
+     - `NULL`: No persistence context.
+
+2. **`MQTTClient_setCallbacks`**
+   ```c
+   MQTTClient_setCallbacks(client, NULL, onConnectionLost, onMessageArrived, onMessageDelivered);
+   ```
+   - **Purpose**: Sets callback functions for various events.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `NULL`: Context (not used here).
+     - `onConnectionLost`: Callback for connection loss.
+     - `onMessageArrived`: Callback for message arrival.
+     - `onMessageDelivered`: Callback for message delivery confirmation.
+
+3. **`MQTTClient_connect`**
+   ```c
+   if ((rc = MQTTClient_connect(client, &conn_opts)) != MQTTCLIENT_SUCCESS) {
+       printf("Failed to connect, return code %d\n", rc);
+       exit(EXIT_FAILURE);
+   }
+   ```
+   - **Purpose**: Connects the client to the MQTT broker.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `&conn_opts`: Connection options.
+   - **Return Value**: Connection status (success or failure).
+
+4. **`MQTTClient_publishMessage`**
+   ```c
+   MQTTClient_publishMessage(client, TOPIC, &pubmsg, &token);
+   ```
+   - **Purpose**: Publishes a message to a topic.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `TOPIC`: Topic to publish to.
+     - `&pubmsg`: Message to publish.
+     - `&token`: Delivery token.
+
+5. **`MQTTClient_waitForCompletion`**
+   ```c
+   rc = MQTTClient_waitForCompletion(client, token, TIMEOUT);
+   ```
+   - **Purpose**: Waits for the message delivery to complete.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `token`: Delivery token.
+     - `TIMEOUT`: Maximum wait time.
+
+6. **`MQTTClient_subscribe`**
+   ```c
+   MQTTClient_subscribe(client, TOPIC, QOS);
+   ```
+   - **Purpose**: Subscribes to a topic.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `TOPIC`: Topic to subscribe to.
+     - `QOS`: Quality of Service level.
+
+7. **`MQTTClient_disconnect`**
+   ```c
+   MQTTClient_disconnect(client, 10000);
+   ```
+   - **Purpose**: Disconnects the client from the broker.
+   - **Parameters**:
+     - `client`: The MQTT client.
+     - `10000`: Timeout for disconnection.
+
+8. **`MQTTClient_destroy`**
+   ```c
+   MQTTClient_destroy(&client);
+   ```
+   - **Purpose**: Cleans up and frees the MQTT client resources.
+   - **Parameters**:
+     - `&client`: Pointer to the client object.
+
+These functions collectively manage the lifecycle of an MQTT client, from creation and connection to message publishing, subscription, and eventual disconnection.
+
