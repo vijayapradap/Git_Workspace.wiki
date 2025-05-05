@@ -2,13 +2,13 @@ This tutorial serves as a foundational guide for understanding socket programmin
 
 ---
 
-# 📘 Introduction to Sockets Programming in C using TCP/IP
+# Introduction to Sockets Programming in C using TCP/IP
 
-## 📚 Overview
+## Overview
 
 This tutorial provides an in-depth look at socket programming in C, emphasizing the TCP/IP protocol suite. It covers the fundamentals of computer networks, the distinctions between TCP and UDP, and offers practical examples of client-server communication using sockets.
 
-## 🌐 Computer Networks Basics
+## Computer Networks Basics
 
 * **Components**: Hosts, routers, and communication channels.
 * **Hosts**: Run applications that communicate over the network.
@@ -16,7 +16,7 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
 * **Packets**: Sequences of bytes containing control information, such as destination addresses.
 * **Protocols**: Agreements on the meaning, structure, and size of packets (e.g., HTTP).
 
-## 🧱 Protocol Families - TCP/IP
+## Protocol Families - TCP/IP
 
 * **TCP/IP Suite**: Provides end-to-end connectivity, specifying how data should be formatted, addressed, transmitted, routed, and received.
 * **Layers**:
@@ -25,13 +25,13 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
   * **Transport Layer**: TCP (Transmission Control Protocol) or UDP (User Datagram Protocol)
   * **Application Layer**: Protocols like FTP, SMTP, etc.
 
-## 🧭 Internet Protocol (IP)
+## Internet Protocol (IP)
 
 * **Datagram Service**: Packets are handled and delivered independently.
 * **Best-Effort Protocol**: May lose, reorder, or duplicate packets.
 * **Addressing**: Each packet must contain the IP address of its destination.
 
-## 📌 IPv4 Addressing
+## IPv4 Addressing
 
 * **Structure**: 32-bit addresses divided into four octets.
 * **Classes**:
@@ -42,8 +42,7 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
   * **Class D**: 224.0.0.0 to 239.255.255.255 (Multicast)
   * **Class E**: 240.0.0.0 to 255.255.255.255 (Reserved)
 
-
-## 🧵 Berkeley Sockets
+## Berkeley Sockets
 
 * **Definition**: An abstraction through which applications may send and receive data.
 * **Types**:
@@ -52,7 +51,7 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
   * **Datagram Sockets**: Use UDP for connectionless communication.
 * **Identification**: Sockets are uniquely identified by an IP address, a protocol (TCP/UDP), and a port number.
 
-## 🔄 TCP vs UDP
+## TCP vs UDP
 
 * **TCP (Transmission Control Protocol)**:
 
@@ -75,7 +74,7 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
 
 ---
 
-## ⚙️ TCP vs UDP Function Calls
+## TCP vs UDP Function Calls
 
 | Operation            | TCP                               | UDP                              |
 |---------------------|------------------------------------|----------------------------------|
@@ -90,7 +89,7 @@ This tutorial provides an in-depth look at socket programming in C, emphasizing 
 
 ---
 
-## 🧵 Socket Programming APIs
+## Socket Programming APIs
 
 ### Common Structures
 
@@ -105,7 +104,7 @@ struct sockaddr_in {
 
 ---
 
-## 🧪 TCP Server Code (Simplified)
+## TCP Server Code (Simplified)
 
 ```c
 int sockfd = socket(AF_INET, SOCK_STREAM, 0);
@@ -120,7 +119,7 @@ close(sockfd);
 
 ---
 
-## 🧪 TCP Client Code (Simplified)
+## TCP Client Code (Simplified)
 
 ```c
 int sockfd = socket(AF_INET, SOCK_STREAM, 0);
@@ -132,7 +131,7 @@ close(sockfd);
 
 ---
 
-## 🧪 UDP Server Example (Conceptual)
+## UDP Server Example (Conceptual)
 
 ```c
 int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
@@ -144,7 +143,7 @@ close(sockfd);
 
 ---
 
-## 🧪 UDP Client Example (Conceptual)
+## UDP Client Example (Conceptual)
 
 ```c
 int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
@@ -155,21 +154,21 @@ close(sockfd);
 
 ---
 
-## 🧩 Notes
+## Notes
 
 - TCP is preferable when **data integrity** and **ordering** are critical.
 - UDP is used for **low-latency** communication with **tolerance for loss**.
 - Socket programming requires familiarity with `struct sockaddr_in`, `bind()`, `listen()`, `accept()` (TCP), and `sendto()/recvfrom()` (UDP).
 
-# 📡 DHCP and the DORA Process
+# DHCP and the DORA Process
 
-## 💡 What is DHCP?
+## What is DHCP?
 
 **DHCP (Dynamic Host Configuration Protocol)** is a network management protocol used to dynamically assign IP addresses and other network configuration parameters (such as subnet mask, default gateway, DNS server) to devices on a network. This ensures that devices can communicate effectively without manual IP configuration.
 
 ---
 
-## 🔄 DHCP DORA Process
+## DHCP DORA Process
 
 The DORA process is the sequence of steps through which DHCP assigns an IP address to a client. DORA stands for:
 
@@ -182,7 +181,7 @@ The DORA process is the sequence of steps through which DHCP assigns an IP addre
 
 ---
 
-## 🧪 Example of DORA Process
+## Example of DORA Process
 
 ### Scenario
 
@@ -206,14 +205,14 @@ A laptop connects to a Wi-Fi network. Here's how DHCP assigns an IP:
 
 ---
 
-## 📌 DHCP Ports
+## DHCP Ports
 
 - **Client to Server**: UDP port 67
 - **Server to Client**: UDP port 68
 
 ---
 
-## ✅ Key Points
+## Key Points
 
 - DHCP simplifies network management.
 - IP addresses are leased temporarily.
