@@ -30,6 +30,9 @@ while (x++, y--) { // Both variables update in a single statement
 ```
 🔹 The comma operator allows multiple expressions in a single statement, making loops cleaner.
 
+✅ **Pros**: Allows multiple expressions in a single statement. \
+❌ **Cons**: Can reduce readability, making debugging harder.
+
 ## **2. Compound Literals** (Creating unnamed objects on the fly)
 ```c
 #include <stdio.h>
@@ -57,6 +60,9 @@ p.y = 20;
 struct Point p = (struct Point){10, 20};
 ```
 🔹 Compound literals simplify initialization without extra variable assignments.
+
+✅ **Pros**: Enables temporary objects without extra variables. \
+❌ **Cons**: Not widely supported in older compilers.
 
 ## **3. Flexible Array Members** (Defining dynamic-sized arrays in structures)
 ```c
@@ -94,6 +100,9 @@ struct Data* d = malloc(sizeof(struct Data) + n * sizeof(int));
 ```
 🔹 Saves memory by dynamically allocating just the required space.
 
+✅ **Pros**: Saves memory by dynamically allocating space. \
+❌ **Cons**: Requires manual memory management, increasing risk of memory leaks.
+
 ## **4. Designated Initializers** (Initializing specific structure members)
 ```c
 #include <stdio.h>
@@ -122,6 +131,9 @@ struct Config settings = {.width = 1920, .fullscreen = 1}; // More readable
 ```
 🔹 Allows skipping members while keeping clarity.
 
+✅ **Pros**: Improves readability and avoids unnecessary assignments. \
+❌ **Cons**: Not available in older C standards (before C99).
+
 ## **5. Statement Expressions** (Defining expressions inside blocks, GCC extension)
 ```c
 #include <stdio.h>
@@ -149,6 +161,9 @@ printf("%d", SQUARE(4));
 ```
 🔹 Provides inline function-like behavior without function overhead.
 
+✅ **Pros**: Allows inline function-like behavior. \
+❌ **Cons**: Not portable—works only with GCC.
+
 ## **6. Multi-character Constants** (Packing multiple characters into an integer)
 ```c
 #include <stdio.h>
@@ -170,6 +185,9 @@ char code[] = "ABCD";  // Stored as a character array
 int code = 'ABCD'; // Stored as an integer
 ```
 🔹 Useful for low-level encoding or compression.
+
+✅ **Pros**: Useful for encoding multiple characters into an integer. \
+❌ **Cons**: Behavior is compiler-dependent and not always predictable.
 
 ## **7. Bit Fields** (Optimizing memory usage with precise bit allocations)
 ```c
@@ -208,6 +226,9 @@ struct Flags {
 };
 ```
 🔹 Reduces memory usage, especially beneficial in embedded systems.
+
+✅ **Pros**: Saves memory by using precise bit allocations. \
+❌ **Cons**: Bit field sizes are compiler-dependent, making portability tricky.
 
 ## **8. X-Macros** (Generating repetitive code efficiently)
 ```c
@@ -253,3 +274,6 @@ enum ItemType { ITEM_LIST };
 #undef X
 ```
 🔹 Automates repetitive definitions, reducing errors.
+
+✅ **Pros**: Automates repetitive code generation. \
+❌ **Cons**: Can be difficult to debug and maintain.
