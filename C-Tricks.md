@@ -1,4 +1,4 @@
-# Hidden C tricks:
+# Hidden C tricks: [Link1](https://jorenar.com/blog/less-known-c) and [Link2](https://techbeamers.com/top-c-programming-tips-and-tricks-for-you/)
 
 ## **1. Comma Operator** (Evaluating multiple expressions in a single statement)
 ```c
@@ -30,8 +30,8 @@ while (x++, y--) { // Both variables update in a single statement
 ```
 🔹 The comma operator allows multiple expressions in a single statement, making loops cleaner.
 
-✅ **Pros**: Allows multiple expressions in a single statement. \
-❌ **Cons**: Can reduce readability, making debugging harder.
+**Pros**: Allows multiple expressions in a single statement. \
+**Cons**: Can reduce readability, making debugging harder.
 
 ## **2. Compound Literals** (Creating unnamed objects on the fly)
 ```c
@@ -61,8 +61,8 @@ struct Point p = (struct Point){10, 20};
 ```
 🔹 Compound literals simplify initialization without extra variable assignments.
 
-✅ **Pros**: Enables temporary objects without extra variables. \
-❌ **Cons**: Not widely supported in older compilers.
+**Pros**: Enables temporary objects without extra variables. \
+**Cons**: Not widely supported in older compilers.
 
 ## **3. Flexible Array Members** (Defining dynamic-sized arrays in structures)
 ```c
@@ -100,8 +100,8 @@ struct Data* d = malloc(sizeof(struct Data) + n * sizeof(int));
 ```
 🔹 Saves memory by dynamically allocating just the required space.
 
-✅ **Pros**: Saves memory by dynamically allocating space. \
-❌ **Cons**: Requires manual memory management, increasing risk of memory leaks.
+**Pros**: Saves memory by dynamically allocating space. \
+**Cons**: Requires manual memory management, increasing risk of memory leaks.
 
 ## **4. Designated Initializers** (Initializing specific structure members)
 ```c
@@ -131,8 +131,8 @@ struct Config settings = {.width = 1920, .fullscreen = 1}; // More readable
 ```
 🔹 Allows skipping members while keeping clarity.
 
-✅ **Pros**: Improves readability and avoids unnecessary assignments. \
-❌ **Cons**: Not available in older C standards (before C99).
+**Pros**: Improves readability and avoids unnecessary assignments. \
+**Cons**: Not available in older C standards (before C99).
 
 ## **5. Statement Expressions** (Defining expressions inside blocks, GCC extension)
 ```c
@@ -161,8 +161,8 @@ printf("%d", SQUARE(4));
 ```
 🔹 Provides inline function-like behavior without function overhead.
 
-✅ **Pros**: Allows inline function-like behavior. \
-❌ **Cons**: Not portable—works only with GCC.
+**Pros**: Allows inline function-like behavior. \
+**Cons**: Not portable—works only with GCC.
 
 ## **6. Multi-character Constants** (Packing multiple characters into an integer)
 ```c
@@ -186,8 +186,8 @@ int code = 'ABCD'; // Stored as an integer
 ```
 🔹 Useful for low-level encoding or compression.
 
-✅ **Pros**: Useful for encoding multiple characters into an integer. \
-❌ **Cons**: Behavior is compiler-dependent and not always predictable.
+**Pros**: Useful for encoding multiple characters into an integer. \
+**Cons**: Behavior is compiler-dependent and not always predictable.
 
 ## **7. Bit Fields** (Optimizing memory usage with precise bit allocations)
 ```c
@@ -227,8 +227,8 @@ struct Flags {
 ```
 🔹 Reduces memory usage, especially beneficial in embedded systems.
 
-✅ **Pros**: Saves memory by using precise bit allocations. \
-❌ **Cons**: Bit field sizes are compiler-dependent, making portability tricky.
+**Pros**: Saves memory by using precise bit allocations. \
+**Cons**: Bit field sizes are compiler-dependent, making portability tricky.
 
 ## **8. X-Macros** (Generating repetitive code efficiently)
 ```c
@@ -275,5 +275,112 @@ enum ItemType { ITEM_LIST };
 ```
 🔹 Automates repetitive definitions, reducing errors.
 
-✅ **Pros**: Automates repetitive code generation. \
-❌ **Cons**: Can be difficult to debug and maintain.
+**Pros**: Automates repetitive code generation. \
+**Cons**: Can be difficult to debug and maintain.
+
+## **9. Using `scanf()` Return Value for EOF Detection**
+Instead of checking for EOF manually, you can use:
+```c
+while (~scanf("%d", &n)) { 
+    printf("Read: %d\n", n);
+}
+```
+🔹 The `~scanf()` trick works because `scanf()` returns `-1` on EOF, and bitwise negation (`~`) flips it to `0`, terminating the loop.
+
+## **10. Printing "Success" Using `%m` in `printf()`**
+```c
+#include <stdio.h>
+#include <errno.h>
+
+int main() {
+    errno = 0;
+    printf("%m\n"); // Prints "Success" when errno == 0
+    return 0;
+}
+```
+🔹 `%m` prints the last error message, but when `errno == 0`, it prints `"Success"`.
+
+## **11. Calling Functions at Program Termination (`atexit()`)**
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+void goodbye() {
+    printf("Program is exiting...\n");
+}
+
+int main() {
+    atexit(goodbye); // Registers function to run at exit
+    printf("Hello, World!\n");
+    return 0;
+}
+```
+🔹 Ensures cleanup functions run before the program exits.
+
+## **12. Using `offsetof()` to Get Structure Member Offset**
+```c
+#include <stdio.h>
+#include <stddef.h>
+
+struct Data {
+    int id;
+    char name[20];
+    double salary;
+};
+
+int main() {
+    printf("Offset of 'salary': %zu\n", offsetof(struct Data, salary));
+    return 0;
+}
+```
+🔹 Helps in **low-level memory manipulation**.
+
+## **13. Using `__builtin_popcount()` to Count Set Bits (GCC)**
+```c
+#include <stdio.h>
+
+int main() {
+    int num = 29; // Binary: 11101
+    printf("Set bits: %d\n", __builtin_popcount(num));
+    return 0;
+}
+```
+🔹 **Efficiently counts** the number of `1`s in a binary representation.
+
+## **14. Using `assert()` for Debugging**
+```c
+#include <stdio.h>
+#include <assert.h>
+
+int main() {
+    int x = 5;
+    assert(x > 0); // If false, program terminates
+    printf("Assertion passed!\n");
+
+    return 0;
+}
+```
+🔹 **Helps catch bugs** during development.
+
+## **15. Using `va_list` for Variable Arguments in Functions**
+```c
+#include <stdio.h>
+#include <stdarg.h>
+
+void printNumbers(int count, ...) {
+    va_list args;
+    va_start(args, count);
+
+    for (int i = 0; i < count; i++) {
+        printf("%d ", va_arg(args, int));
+    }
+
+    va_end(args);
+}
+
+int main() {
+    printNumbers(3, 10, 20, 30);
+    return 0;
+}
+```
+🔹 **Handles multiple arguments dynamically**.
