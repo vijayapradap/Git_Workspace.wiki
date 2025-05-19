@@ -1,4 +1,4 @@
-Hidden C tricks:
+# Hidden C tricks:
 
 ## **1. Comma Operator** (Evaluating multiple expressions in a single statement)
 ```c
