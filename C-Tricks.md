@@ -1,6 +1,6 @@
 Hidden C tricks:
 
-### **1. Comma Operator** (Evaluating multiple expressions in a single statement)
+## **1. Comma Operator** (Evaluating multiple expressions in a single statement)
 ```c
 #include <stdio.h>
 
@@ -30,7 +30,7 @@ while (x++, y--) { // Both variables update in a single statement
 ```
 🔹 The comma operator allows multiple expressions in a single statement, making loops cleaner.
 
-### **2. Compound Literals** (Creating unnamed objects on the fly)
+## **2. Compound Literals** (Creating unnamed objects on the fly)
 ```c
 #include <stdio.h>
 
@@ -58,7 +58,7 @@ struct Point p = (struct Point){10, 20};
 ```
 🔹 Compound literals simplify initialization without extra variable assignments.
 
-### **3. Flexible Array Members** (Defining dynamic-sized arrays in structures)
+## **3. Flexible Array Members** (Defining dynamic-sized arrays in structures)
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -94,7 +94,7 @@ struct Data* d = malloc(sizeof(struct Data) + n * sizeof(int));
 ```
 🔹 Saves memory by dynamically allocating just the required space.
 
-### **4. Designated Initializers** (Initializing specific structure members)
+## **4. Designated Initializers** (Initializing specific structure members)
 ```c
 #include <stdio.h>
 
@@ -122,7 +122,7 @@ struct Config settings = {.width = 1920, .fullscreen = 1}; // More readable
 ```
 🔹 Allows skipping members while keeping clarity.
 
-### **5. Statement Expressions** (Defining expressions inside blocks, GCC extension)
+## **5. Statement Expressions** (Defining expressions inside blocks, GCC extension)
 ```c
 #include <stdio.h>
 
@@ -149,7 +149,7 @@ printf("%d", SQUARE(4));
 ```
 🔹 Provides inline function-like behavior without function overhead.
 
-### **6. Multi-character Constants** (Packing multiple characters into an integer)
+## **6. Multi-character Constants** (Packing multiple characters into an integer)
 ```c
 #include <stdio.h>
 
@@ -171,7 +171,7 @@ int code = 'ABCD'; // Stored as an integer
 ```
 🔹 Useful for low-level encoding or compression.
 
-### **7. Bit Fields** (Optimizing memory usage with precise bit allocations)
+## **7. Bit Fields** (Optimizing memory usage with precise bit allocations)
 ```c
 #include <stdio.h>
 
@@ -209,7 +209,7 @@ struct Flags {
 ```
 🔹 Reduces memory usage, especially beneficial in embedded systems.
 
-### **8. X-Macros** (Generating repetitive code efficiently)
+## **8. X-Macros** (Generating repetitive code efficiently)
 ```c
 #include <stdio.h>
 
