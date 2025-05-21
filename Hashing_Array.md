@@ -1,11 +1,11 @@
 ---
 
-## ✅ 1. **Count Frequency of Elements**
+## 1. **Count Frequency of Elements**
 
-### 🔹 Problem:
+### Problem:
 Count how many times each number appears in the array.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -32,12 +32,12 @@ int main() {
 
 ---
 
-## ✅ 2. **Find the First Repeating Element**
+## 2. **Find the First Repeating Element**
 
-### 🔹 Problem:
+### Problem:
 Find the first element that appears more than once.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -65,12 +65,12 @@ int main() {
 
 ---
 
-## ✅ 3. **Check for Duplicates**
+## 3. **Check for Duplicates**
 
-### 🔹 Problem:
+### Problem:
 Check if the array contains any duplicates.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -101,12 +101,12 @@ int main() {
 
 ---
 
-## ✅ 4. **Find the Element with Maximum Frequency**
+## 4. **Find the Element with Maximum Frequency**
 
-### 🔹 Problem:
+### Problem:
 Find the number that appears the most times.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -137,12 +137,12 @@ int main() {
 
 ---
 
-## ✅ 5. **Find Pairs with Given Sum**
+## 5. **Find Pairs with Given Sum**
 
-### 🔹 Problem:
+### Problem:
 Given an array and a target sum, find all pairs of elements that add up to the target.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -168,12 +168,12 @@ int main() {
 
 ---
 
-## ✅ 6. **Find Missing Number in a Range**
+## 6. **Find Missing Number in a Range**
 
-### 🔹 Problem:
+### Problem:
 Given numbers from 1 to n with one missing, find the missing number.
 
-### 💡 C Code:
+### C Code:
 ```c
 #include <stdio.h>
 
@@ -195,12 +195,12 @@ int main() {
 
 ---
 
-## ✅ 7. **Find All Elements That Appear More Than n/3 Times**
+## 7. **Find All Elements That Appear More Than n/3 Times**
 
-### 🔹 Problem:
+### Problem:
 In an array of size n, find all elements that appear more than n/3 times.
 
-### 💡 C Code (Using Hash Array):
+### C Code (Using Hash Array):
 ```c
 #include <stdio.h>
 
